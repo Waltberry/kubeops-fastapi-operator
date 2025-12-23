@@ -1,0 +1,13 @@
+apiVersion: platform.denvr.demo/v1alpha1
+kind: PlatformApp
+metadata:
+  name: demo
+  namespace: kubeops
+spec:
+  postgres:
+    image: postgres:16
+    user: appuser
+    password: apppass
+    db: appdb
+  app:
+    image: ghcr.io/waltberry/kubeops-app:0.1.0

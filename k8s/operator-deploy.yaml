@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubeops-operator
+  namespace: kubeops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: kubeops-operator }
+  template:
+    metadata:
+      labels: { app: kubeops-operator }
+    spec:
+      serviceAccountName: kubeops-operator
+      containers:
+        - name: operator
+          image: ghcr.io/waltberry/kubeops-operator:0.1.0
+          imagePullPolicy: IfNotPresent
